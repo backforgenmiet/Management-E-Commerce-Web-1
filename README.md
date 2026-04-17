@@ -1,306 +1,130 @@
-# 🛠️ ForgeAdmin – Frontend (Admin Dashboard UI Only)
+<div align="center">
 
-## 📌 Overview
+# 🚀 ForgeAdmin
+### Full-Stack E-Commerce Management Dashboard
 
-**ForgeAdmin** is a **frontend-only e-commerce management dashboard** built for the **BackForge Hackathon**.
+[![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
+[![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=white)](https://firebase.google.com/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 
-It provides a complete **admin panel UI** for managing an online store, while leaving all backend logic such as APIs, authentication, and database integration to be implemented separately.
+A comprehensive, production-ready admin panel built for the **BackForge Hackathon**, featuring secure authentication, role-based access, and real-time database integration.
 
-This dashboard simulates a real-world store management system with modules like:
-
-* Products
-* Orders
-* Inventory
-* Analytics
-* Customers
-* Promotions
-* Staff Management
-
-📄 Reference Documentation: 
+</div>
 
 ---
 
-## 🚀 Key Features
+## 📌 Overview
 
-* Modern admin dashboard UI
-* Multi-page architecture
-* Fully responsive design
-* Reusable components
-* Backend-ready frontend structure
+**ForgeAdmin** began as a static UI frontend and has now been supercharged into a robust, complete application. By integrating a **Node.js/Express Backend** and **Firebase Firestore**, this dashboard perfectly simulates a real-world store management system.
+
+### Core Modules:
+- 📦 **Products:** Full CRUD operations, filtering, and pagination.
+- 🧾 **Orders:** Complex state management with atomic stock deduction mechanisms.
+- 📊 **Inventory:** Real-time stock addition, deductions, and manual update logging.
+- 📈 **Analytics:** Aggregation of live dashboard metrics.
+- 👥 **Customers & Staff:** Metadata tracking and Role-Based Access Control (RBAC).
+
+---
+
+## 🤖 AI Assistance & Attribution
+
+> **Built smarter, shipped faster.**
+
+This project's backend architecture, database integration, and complex business logic were heavily accelerated using advanced AI coding tools. We proudly acknowledge the use of:
+
+* [![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-black?style=flat-square&logo=github&logoColor=white)](#) For accelerated code generation and API structuring.
+* [![Claude AI](https://img.shields.io/badge/Claude%20AI-D97757?style=flat-square&logo=anthropic&logoColor=white)](#) / **Advanced Agentic AI Assistants** for architecting the secure proxy pattern, writing intelligent Express controllers, implementing the Firebase Admin SDK, and wiring static files to dynamic states.
+
+---
+
+## 🔥 Key Features
+
+- 🔐 **Real Authentication:** Firebase Client Auth combined with secure Backend Token validation intercepts.
+- 🛡️ **Role-Based Access Control (RBAC):** `Admin` vs. `Staff` permission handling mapped tightly via backend middleware.
+- ⚡ **Atomic Transactions:** Completing an order automatically guarantees correct product stock deduction using Firestore batch actions.
+- 🔗 **Referential Integrity:** The backend actively prevents the deletion of active categories if they contain existing products.
+- 🧩 **Modular Architecture:** Clean separation of concerns (Controllers, Routes, Middleware, Utils).
 
 ---
 
 ## 🏗️ System Architecture
 
-ForgeAdmin follows a **static multi-page dashboard architecture**:
+ForgeAdmin utilizes a **Secure API Proxy Pattern** to protect client data.
 
-* Each module is built as a separate HTML page
-* Shared CSS and Tailwind styling
-* No backend or database integration
-* Static placeholder data
+### 1. UI Layer (Frontend)
+* Pure HTML5 / Vanilla JavaScript
+* Tailwind CSS / Font Awesome
+* Firebase Client SDK *(For Auth only)*
 
-### 🔹 Architecture Layers
+### 2. API Layer (Backend Proxy)
+* Node.js / Express.js
+* Custom Security Middleware (`auth.js`, `roleCheck.js`)
+* Centralized Data Validation
 
-**1. UI Layer**
-
-* HTML
-* CSS + Tailwind CSS
-* Font Awesome icons
-
-**2. Logic Layer**
-
-* Minimal JavaScript
-* No API calls
-* No real functionality
-
-**3. Data Layer**
-
-* No database
-* Static hardcoded data
+### 3. Data Layer (Database)
+* Firebase Firestore (NoSQL)
+* Firebase Admin SDK *(Used in backend for privileged transactions)*
 
 ---
 
-## 🔐 Authentication Module
+## 🚀 How to Run Locally
 
-* Login page
-* Signup page
-* Credential input fields
+### 1. Configure Secrets
+Ensure you have a Firebase project setup (e.g. `neurodb-6fcf5`). You need to configure credentials in two specific locations:
+* **Frontend:** Add your Web App API Key inside `js/firebase-config.js`
+* **Backend:** Add your Admin SDK Project ID, Service Email, and Private Key inside `backend/.env`
 
-⚠️ *Note: No real authentication or session management is implemented.*
+### 2. Install & Start Server
+```bash
+# Navigate to the backend directory
+cd backend
 
----
+# Install all NodeJS Dependencies
+npm install
 
-## 📊 Dashboard Module
+# (Optional) Populate your clean database with dummy products & orders!
+npm run seed
 
-* KPI cards (Sales, Revenue, Orders, Customers)
-* Overview analytics
-* Sidebar navigation
-* Recent activity panel
+# Start the Express Development Server
+npm run dev
+```
 
----
+### 3. Access Dashboard
+Once the server is running on **port 3000**, open your browser and navigate to:
+👉 `http://localhost:3000`
 
-## 📈 Analytics Module
-
-* Traffic overview
-* Device usage stats
-* Sales trends
-* Engagement metrics
-
----
-
-## 📦 Products Module
-
-* Product listing UI
-* SKU & stock display
-* Search and filter interface
-
----
-
-## 🗂️ Categories Module
-
-* Category listing
-* Product grouping UI
-* Status indicators
-
----
-
-## 📦 Inventory Module
-
-* Stock tracking UI
-* Low-stock alerts
-* Quantity indicators
-
----
-
-## 🧾 Orders Module
-
-* Order listing
-* Status tracking
-* Customer order details
-
----
-
-## 👥 Customers Module
-
-* Customer profiles
-* Purchase history
-* Spending insights
-
----
-
-## ⭐ Reviews Module
-
-* Customer feedback UI
-* Ratings display
-* Sentiment overview
-
----
-
-## 🎯 Promotions Module
-
-* Coupon management UI
-* Discount tracking
-* Expiry indicators
-
----
-
-## 👨‍💼 Staff Module
-
-* Staff listing
-* Role assignment UI
-* Permission overview
-
----
-
-## ⚙️ Settings Module
-
-* Profile settings
-* Email preferences
-* Notification toggles
-
----
-
-## 🎨 UI/UX Design
-
-### Design Principles
-
-* Clean & professional layout
-* Card-based UI
-* Minimal navigation
-* Dashboard-focused experience
-
-### Styling
-
-* Tailwind CSS utilities
-* Custom CSS
-* Rounded cards
-* Soft shadows
-
-### Interactions
-
-* Hover effects
-* Smooth transitions
-* Sidebar animations
-
----
-
-## 📐 Layout Structure
-
-* Multi-page dashboard
-* Shared sidebar & header
-* Responsive grid system
-* Consistent spacing & typography
-
----
-
-## 🧰 Tech Stack
-
-* HTML5
-* CSS3
-* Tailwind CSS
-* Font Awesome 6.4.0
-* Google Fonts (Inter)
+*Click "Create an account" to register your first Admin user!*
 
 ---
 
 ## 📁 Project Structure
 
-```
+```text
 /
+├── backend/
+│   ├── controllers/      # Business logic (Orders, Products, Stars, etc.)
+│   ├── middleware/       # JWT verification and RBAC checks
+│   ├── routes/           # Express API endpoints mapping
+│   ├── utils/            # Shared validators
+│   ├── seed/             # Database population scripts
+│   ├── server.js         # Backend Entry point
+│   └── .env              # Secrets (untacked)
+├── js/
+│   ├── pages/            # View-specific logic (e.g., products.js)
+│   ├── api.js            # fetch() wrapper with token injection
+│   ├── auth.js           # Firebase auth and session state
+│   └── firebase-config.js# Client configuration
 ├── index.html            # Login Page
 ├── style.css             # Global Styles
-├── components/
-│   ├── sidebar.html
-│   └── header.html
-└── pages/
-    ├── signup.html
-    ├── dashboard.html
-    ├── analytics.html
-    ├── products.html
-    ├── categories.html
-    ├── inventory.html
-    ├── orders.html
-    ├── customers.html
-    ├── reviews.html
-    ├── promotions.html
-    ├── staff.html
-    └── settings.html
+└── pages/                # All Dashboard Views
 ```
 
 ---
 
-## 📱 Responsiveness
+## 🤝 Contribution & License
+This project is part of the **BackForge Hackathon** ecosystem. Open for educational and hackathon use.
 
-Optimized for:
-
-* Desktop 💻
-* Tablet 📱
-* Mobile 📲
-
-Using:
-
-* Flexbox
-* CSS Grid
-* Tailwind responsive utilities
-
----
-
-## ⚠️ Limitations
-
-* No backend integration
-* No database
-* No authentication system
-* No API calls
-* No real data handling
-* No dynamic analytics
-
----
-
-## 🔮 Future Enhancements
-
-* Backend API integration
-* JWT/OAuth authentication
-* Real-time analytics
-* Database connectivity
-* Advanced filtering & search
-* Role-based access control
-* Notifications system
-
----
-
-## 🎯 Purpose
-
-ForgeAdmin is designed to:
-
-* Provide a ready-made admin UI
-* Accelerate hackathon development
-* Allow focus on backend implementation
-
----
-
-## 🏁 Conclusion
-
-ForgeAdmin offers a **complete admin dashboard UI foundation** for building a full-stack e-commerce management system.
-
-It helps developers:
-
-* Skip UI development time
-* Focus on backend logic
-* Build scalable admin systems
-
----
-
-## 🤝 Contribution
-
-This project is part of the **BackForge Hackathon** ecosystem.
-Feel free to fork, extend, and integrate backend solutions.
-
----
-
-## 📜 License
-
-Open for educational and hackathon use.
-
----
-
-💡 *Manage smarter. Build faster. Forge better.*
+<div align="center">
+💡 <i>Manage smarter. Build faster. Forge better.</i>
+</div>
